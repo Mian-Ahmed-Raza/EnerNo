@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f4f7f4">
+    <title>EnerNova | Household energy estimate</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <a class="brand" href="#" aria-label="EnerNova home">
+            <span class="brand-mark" aria-hidden="true">E</span>
+            <span>EnerNova</span>
+        </a>
+        <div class="connection">
+            <span class="status-dot" id="statusDot"></span>
+            <span id="serverStatus" role="status">Connecting to model...</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="intro">
+            <p class="eyebrow">HOUSEHOLD ENERGY ESTIMATOR</p>
+            <h1>A clearer view of your energy use.</h1>
+            <p class="intro-copy">
+                Estimate appliance energy for a 10-minute reading using
+                a focused set of household and environmental measurements.
+            </p>
+        </section>
+
+        <section class="workspace" aria-label="Energy prediction">
+            <div class="card form-card">
+                <div class="section-heading">
+                    <div>
+                        <p class="eyebrow">YOUR CONDITIONS</p>
+                        <h2>Enter the measurements</h2>
+                    </div>
+                    <span class="field-count" id="fieldCount">Loading...</span>
+                </div>
+                <p class="form-hint">Use values within the ranges shown for each field.</p>
+
+                <form id="predictionForm">
+                    <div class="input-grid" id="inputFields"></div>
+                    <button id="predictBtn" type="submit" disabled>
+                        <span>Estimate energy</span>
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </form>
+            </div>
+
+            <aside class="side-column">
+                <section class="card result-card" aria-live="polite">
+                    <p class="eyebrow">YOUR ESTIMATE</p>
+                    <h2 id="predictionValue">Ready when you are</h2>
+                    <p id="resultNote">Your predicted energy reading will appear here.</p>
+                </section>
+
+                <section class="model-note">
+                    <span class="model-icon" aria-hidden="true">✳</span>
+                    <div>
+                        <h2>Focused on what matters</h2>
+                        <p>
+                            EnerNova uses a Random Forest model with the most
+                            influential measurements from its training data.
+                        </p>
+                        <p class="model-meta" id="modelMeta">Model information loads with the backend.</p>
+                    </div>
+                </section>
+            </aside>
+        </section>
+    </main>
+
+    <footer>
+        <span>EnerNova</span>
+        <span>Predictions are estimates based on historical training data.</span>
+    </footer>
+</body>
+</html>
